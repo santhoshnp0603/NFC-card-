@@ -1,0 +1,710 @@
+/* ==========================================================================
+   add corp steel solutions — Digital NFC Card Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-page: #dce5f2;
+  --bg-canvas: #eef3fa;
+  --navy-950: #062254;
+  --navy-900: #112a4f;
+  --navy-800: #1c3150;
+  --orange-600: #dd5d14;
+  --orange-500: #ea671b;
+  --orange-400: #f37d2b;
+  --orange-border: #eba174;
+  --text-dark: #192b48;
+  --text-muted: #52647e;
+  --font-ui: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-ui);
+  background: var(--bg-page);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page-shell {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0;
+}
+
+@media (min-width: 481px) {
+  .page-shell {
+    padding: 20px 16px;
+  }
+}
+
+/* Main Mobile Card Canvas */
+.nfc-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 481px) {
+  .nfc-card {
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(10, 28, 64, 0.18), 0 4px 16px rgba(10, 28, 64, 0.08);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Background Layers & Architectural Steel Structure
+   -------------------------------------------------------------------------- */
+.bg-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #eff4fc 0%, #f4f7fc 42%, #eef3fa 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-steel-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 410px;
+  background-image: url('assets/steel-bg.jpg');
+  background-size: cover;
+  background-position: 86% top;
+  background-repeat: no-repeat;
+  opacity: 0.94;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.5) 48%, rgba(0, 0, 0, 1) 74%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.5) 48%, rgba(0, 0, 0, 1) 74%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0) 100%);
+  mask-composite: intersect;
+}
+
+.bg-steel-bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 82%;
+  height: 250px;
+  background-image: url('assets/steel-bg.jpg');
+  background-size: cover;
+  background-position: 78% 46%;
+  background-repeat: no-repeat;
+  opacity: 0.88;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at 92% 70%, rgba(0, 0, 0, 0.98) 28%, rgba(0, 0, 0, 0.55) 58%, rgba(0, 0, 0, 0) 82%);
+  mask-image: radial-gradient(ellipse at 92% 70%, rgba(0, 0, 0, 0.98) 28%, rgba(0, 0, 0, 0.55) 58%, rgba(0, 0, 0, 0) 82%);
+}
+
+.bg-footer-wedge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  padding: 18px 18px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Top Header Row ("add corp" Lockup + "One Stop for Steel" Pill)
+   -------------------------------------------------------------------------- */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-vline {
+  width: 2.5px;
+  height: 44px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ea671b 0%, #ea671b 50%, #0e3a6e 50%, #0e3a6e 100%);
+  flex-shrink: 0;
+}
+
+.brand-logo-img {
+  display: block;
+  height: 54px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.header-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(15, 38, 78, 0.08);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #c9662d;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Identity Card
+   -------------------------------------------------------------------------- */
+.hero-card {
+  margin-top: 18px;
+  padding: 20px 18px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid #e67c3c;
+  box-shadow: 0 10px 28px rgba(15, 38, 78, 0.08);
+  text-align: center;
+}
+
+.person-name {
+  margin: 0;
+  color: #df5b14;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+}
+
+.person-name .sc-lg {
+  font-size: clamp(25px, 7.2vw, 31px);
+}
+
+.person-name .sc-sm {
+  font-size: clamp(20px, 5.7vw, 24.5px);
+}
+
+.person-role {
+  margin: 5px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #173760;
+}
+
+.hero-divider {
+  height: 1px;
+  margin: 14px 8px 12px;
+  background: #dce3ee;
+}
+
+.hero-tagline {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #253b5a;
+}
+
+.hero-tagline .dot {
+  color: #6a7f9c;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Section Headings & Shared Content Spacing
+   -------------------------------------------------------------------------- */
+.content-section {
+  margin-top: 22px;
+}
+
+.know-more-section {
+  margin-top: 24px;
+}
+
+.intro-section {
+  margin-top: 24px;
+}
+
+.section-heading {
+  margin: 0 0 11px;
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #1a2a44;
+  font-variant-caps: small-caps;
+}
+
+/* --------------------------------------------------------------------------
+   Connect 4-Tile Grid
+   -------------------------------------------------------------------------- */
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.connect-tile {
+  appearance: none;
+  font-family: inherit;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 4px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--orange-border);
+  box-shadow: 0 6px 18px rgba(18, 42, 82, 0.06);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.connect-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(234, 103, 27, 0.14);
+}
+
+.connect-tile:active {
+  transform: scale(0.97);
+}
+
+.tile-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(145deg, var(--orange-400) 0%, var(--orange-600) 100%);
+  box-shadow: 0 4px 10px rgba(234, 103, 27, 0.28);
+}
+
+.tile-circle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.tile-label {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #253854;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Know More: Featured Video Card & Resource Rows
+   -------------------------------------------------------------------------- */
+.video-card {
+  width: 100%;
+  border: 1px solid rgba(223, 231, 243, 0.95);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(18, 42, 82, 0.08);
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(18, 42, 82, 0.12);
+}
+
+.video-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.4;
+  background: #1a2d4c;
+  overflow: hidden;
+}
+
+.video-poster-btn {
+  appearance: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.video-poster-btn[hidden],
+.video-player[hidden] {
+  display: none;
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #0b1628;
+}
+
+.video-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(235, 99, 25, 0.94);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.25), 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.video-poster-btn:hover .video-play-btn {
+  transform: translate(-50%, -50%) scale(1.06);
+  background: #f06a1c;
+}
+
+.video-play-btn svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.video-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px 14px;
+  background: #ffffff;
+}
+
+.video-meta-text {
+  min-width: 0;
+}
+
+.resource-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #192b48;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+}
+
+.resource-subtitle {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.video-duration {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #eef2f7;
+  color: #253854;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Brochure & Presentation List Rows */
+.resource-row {
+  margin-top: 11px;
+  width: 100%;
+  appearance: none;
+  padding: 12px 15px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 1px solid rgba(223, 231, 243, 0.95);
+  box-shadow: 0 6px 18px rgba(18, 42, 82, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.resource-row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(18, 42, 82, 0.1);
+}
+
+.resource-row:active {
+  transform: scale(0.99);
+}
+
+.row-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(145deg, var(--orange-400) 0%, var(--orange-600) 100%);
+  box-shadow: 0 4px 10px rgba(234, 103, 27, 0.24);
+}
+
+.row-icon-circle svg {
+  width: 21px;
+  height: 21px;
+}
+
+.row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-arrow {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: #d95d18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.row-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Company Intro Card
+   -------------------------------------------------------------------------- */
+.intro-card {
+  padding: 20px 21px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(223, 231, 243, 0.95);
+  box-shadow: 0 10px 26px rgba(18, 42, 82, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.intro-copy {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.58;
+  color: #263954;
+}
+
+.intro-accent {
+  color: var(--orange-600);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Blue Pillars Card
+   -------------------------------------------------------------------------- */
+.footer-card {
+  position: relative;
+  z-index: 2;
+  margin: 22px 18px 20px;
+  padding: 20px 10px 18px;
+  border-radius: 18px;
+  background: linear-gradient(125deg, #072964 0%, #093e99 54%, #0b57ca 100%);
+  box-shadow: 0 14px 30px rgba(7, 36, 94, 0.28);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  color: #ffffff;
+}
+
+.footer-pillar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.footer-icon {
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+  opacity: 0.96;
+}
+
+.footer-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Preview Modal
+   -------------------------------------------------------------------------- */
+.action-modal[hidden] {
+  display: none;
+}
+
+.action-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 22, 56, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 340px;
+  border-radius: 22px;
+  padding: 24px 22px 20px;
+  background: #ffffff;
+  box-shadow: 0 22px 48px rgba(7, 24, 58, 0.28);
+  text-align: center;
+  animation: modalPop 0.18s ease-out;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #eef3fa;
+  color: #162949;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(234, 103, 27, 0.12);
+  color: var(--orange-500);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.modal-title {
+  margin: 10px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0d2246;
+}
+
+.modal-body {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3f5273;
+  word-break: break-word;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.modal-primary-btn,
+.modal-secondary-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.modal-primary-btn {
+  background: linear-gradient(135deg, #f37920 0%, #dd5d14 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(234, 103, 27, 0.28);
+}
+
+.modal-secondary-btn {
+  background: #eef3fa;
+  color: #162949;
+}

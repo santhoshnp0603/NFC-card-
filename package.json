@@ -1,0 +1,16 @@
+{
+  "name": "add-corp-nfc-card",
+  "version": "1.0.0",
+  "description": "Digital NFC business card layout for V Dhamotharan, Managing Director at add corp steel solutions.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "nfc",
+    "digital-card",
+    "business-card"
+  ],
+  "license": "ISC"
+}
